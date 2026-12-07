@@ -1,0 +1,79 @@
+/* LAS AVENTURAS DE SALTARÍN — ESTILOS COMUNES */
+/* 1. Tipografías: usar archivos WOFF2 locales cuando estén disponibles. */
+@font-face{font-family:"Fredoka";src:url("fuentes/Fredoka.woff2") format("woff2");font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"Nunito";src:url("fuentes/Nunito.woff2") format("woff2");font-style:normal;font-weight:400 800;font-display:swap}
+/* 2. Variables visuales acordadas. */
+:root{--color-fondo:#FFF8ED;--color-texto:#30251F;--color-principal:#0055A5;--color-secundario:#FFC43D;--color-acento:#A65A32;--color-exito:#287A45;--color-blanco:#FFFFFF;--radio-pequeno:12px;--radio-boton:16px;--radio-tarjeta:20px;--radio-bocadillo:24px;--sombra-suave:0 4px 8px rgba(48,37,31,.1);--sombra-tarjeta:0 4px 12px rgba(48,37,31,.12);--sombra-elevada:0 6px 16px rgba(48,37,31,.18);--ancho-maximo:1200px;--fuente-titulos:"Fredoka",Arial,sans-serif;--fuente-texto:"Nunito",Arial,sans-serif}
+/* 3. Bases de accesibilidad y diseño. */
+*,*::before,*::after{box-sizing:border-box}
+html{font-size:100%}
+body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:var(--color-fondo);color:var(--color-texto);font-family:var(--fuente-texto);font-size:1.125rem;line-height:1.6}
+main{width:100%;max-width:var(--ancho-maximo);margin-inline:auto;padding:40px 24px;flex:1}
+img,video{max-width:100%;height:auto;display:block}
+a{color:var(--color-principal);text-underline-offset:4px}
+h1,h2,h3{font-family:var(--fuente-titulos);line-height:1.25;color:var(--color-principal)}
+h1{font-size:clamp(2rem,4vw,2.625rem)}
+h2{font-size:2rem}
+h3{font-size:1.5rem}
+/* 4. Cabecera y menú. */
+.cabecera{background:var(--color-principal);color:var(--color-fondo);border-bottom:5px solid var(--color-secundario);box-shadow:var(--sombra-suave)}
+.cabecera-contenido{max-width:var(--ancho-maximo);margin:auto;padding:20px 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:24px}
+.logo{display:inline-flex;align-items:center;gap:12px;font-family:var(--fuente-titulos);font-weight:700;font-size:1.65rem;line-height:1.2;color:var(--color-secundario);text-decoration:none}
+.logo:hover{color:var(--color-fondo)}
+.logo-icono{font-size:2.5rem}
+nav ul{display:flex;align-items:center;flex-wrap:wrap;list-style:none;padding:0;margin:0;gap:8px}
+nav a{display:flex;align-items:center;justify-content:center;min-height:48px;padding:10px 14px;color:var(--color-fondo);border-radius:var(--radio-boton);font-size:1rem;font-weight:700;text-decoration:none}
+nav a:hover,nav a[aria-current="page"]{background:var(--color-secundario);color:var(--color-texto)}
+nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:4px}
+/* 5. Componentes reutilizables. */
+.boton{display:inline-flex;align-items:center;justify-content:center;min-height:48px;max-width:100%;padding:12px 24px;background:var(--color-principal);border:2px solid var(--color-principal);border-radius:var(--radio-boton);color:var(--color-fondo);font:700 1.125rem/1.4 var(--fuente-texto);text-decoration:none;box-shadow:var(--sombra-suave);cursor:pointer;transition:transform .2s ease,background-color .2s ease,color .2s ease}
+.boton:hover{transform:translateY(-2px);background:var(--color-fondo);color:var(--color-principal)}
+.boton.secundario{background:var(--color-secundario);color:var(--color-texto)}
+.boton.secundario:hover{background:var(--color-principal);color:var(--color-fondo)}
+.bloque{min-width:0;margin-bottom:24px;padding:24px;background:var(--color-blanco);border:2px solid var(--color-principal);border-radius:var(--radio-tarjeta);box-shadow:var(--sombra-tarjeta)}
+.escena{display:grid;grid-template-columns:180px minmax(0,1fr);align-items:center;gap:28px;margin-block:24px}
+.escena>img{width:180px;aspect-ratio:1;object-fit:contain;border:3px solid var(--color-principal);border-radius:50%;background:var(--color-fondo)}
+.bocadillo{position:relative;padding:24px;background:var(--color-fondo);border:2px solid var(--color-principal);border-radius:var(--radio-bocadillo);box-shadow:var(--sombra-suave)}
+.bocadillo::before{content:"";position:absolute;top:50%;left:-12px;width:22px;height:22px;background:var(--color-fondo);border-left:2px solid var(--color-principal);border-bottom:2px solid var(--color-principal);transform:translateY(-50%) rotate(45deg)}
+.retos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-block:24px}
+.reto{min-width:0;display:flex;flex-direction:column;gap:12px;padding:24px;background:var(--color-blanco);border:2px solid var(--color-principal);border-top:6px solid var(--color-secundario);border-radius:var(--radio-tarjeta);box-shadow:var(--sombra-tarjeta)}
+.reto .boton,.reto details{margin-top:auto}
+.pendiente{padding:24px;text-align:center;background:var(--color-fondo);border:2px dashed var(--color-acento);border-radius:var(--radio-tarjeta)}
+.tablero{width:100%;max-width:480px;margin:24px auto;padding:12px;background:var(--color-blanco);border:3px solid var(--color-acento);border-radius:var(--radio-pequeno);box-shadow:var(--sombra-suave)}
+.tablero img{width:100%;height:auto}
+/* 6. Soluciones con candado cerrado/abierto; iconos SVG embebidos. */
+details{margin-block:12px;border:2px solid var(--color-principal);border-radius:var(--radio-boton);background:var(--color-fondo)}
+summary{display:flex;align-items:center;gap:12px;min-height:48px;padding:14px 18px;list-style:none;cursor:pointer;background:var(--color-secundario);border-radius:14px;font-weight:700}
+summary::-webkit-details-marker{display:none}
+summary::marker{content:""}
+summary::before{content:"";display:inline-block;width:24px;height:24px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2330251F' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='11' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+details[open]{border-color:var(--color-exito)}
+details[open]>summary{background:var(--color-exito);color:var(--color-fondo);border-radius:14px 14px 0 0}
+details[open]>summary::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFF8ED' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4' y='11' width='16' height='11' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 7.8-1.2'/%3E%3C/svg%3E")}
+.solucion{padding:24px}
+.exito{padding:16px 20px;background:var(--color-exito);color:var(--color-fondo);border-radius:var(--radio-pequeno);font-weight:700}
+/* 7. Portada. */
+.portada{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:40px;padding:48px}
+.etiqueta{display:inline-block;padding:8px 16px;border-radius:var(--radio-boton);background:var(--color-secundario);color:var(--color-texto);font-size:1rem;font-weight:700}
+.portada h1{font-size:clamp(2.25rem,4vw,3.5rem);line-height:1.15;margin-block:20px}
+.lema{font-size:1.25rem;margin-bottom:28px}
+.portada-acciones{display:flex;flex-wrap:wrap;gap:16px}
+.portada-imagen{display:flex;align-items:center;justify-content:center}
+.portada-imagen img{width:100%;max-width:460px;object-fit:contain}
+.falta-imagen{font-size:.875rem;text-align:center}
+/* 8. Salto suave y preferencia de movimiento reducido. */
+.saltarin{animation:salto-suave 1.6s ease-in-out 2}
+@keyframes salto-suave{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+/* 9. Pie de página. */
+.pie{margin-top:auto;padding:28px 24px;background:var(--color-principal);color:var(--color-fondo);border-top:5px solid var(--color-secundario);font-size:1rem;text-align:center}
+.pie a{color:var(--color-secundario)}
+.pie-contenido{max-width:var(--ancho-maximo);margin:auto}
+/* 10. Navegación con teclado. */
+:focus-visible{outline:3px solid var(--color-principal);outline-offset:4px;box-shadow:0 0 0 4px var(--color-blanco)}
+.cabecera :focus-visible,.pie :focus-visible,.exito :focus-visible{outline-color:var(--color-secundario);box-shadow:0 0 0 4px var(--color-texto)}
+.saltar-contenido{position:absolute;top:8px;left:8px;z-index:100;padding:12px 20px;border:2px solid var(--color-principal);border-radius:12px;background:#fff;color:var(--color-principal);font-weight:700;transform:translateY(-200%)}
+.saltar-contenido:focus{transform:translateY(0)}
+/* 11. Una sola columna por debajo de 820px. */
+@media(max-width:819px){main{padding:24px 16px}.cabecera-contenido{flex-direction:column;align-items:center;padding:20px 16px}.logo{text-align:center;font-size:1.5rem}nav{width:100%}nav ul{flex-direction:column;align-items:stretch}nav a{width:100%}.retos,.escena,.portada{grid-template-columns:minmax(0,1fr)}.portada{padding:24px;gap:24px;text-align:center}.portada-acciones{flex-direction:column}.portada-imagen img{max-width:300px}.escena>img{width:140px;margin:auto}.bocadillo::before{top:-12px;left:50%;border-top:2px solid var(--color-principal);border-bottom:0;transform:translateX(-50%) rotate(45deg)}.boton{width:100%}.bloque,.reto{padding:18px}}
+/* 12. Desactivar animaciones cuando la persona lo solicite. */
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.saltarin,.boton:hover{transform:none}}
