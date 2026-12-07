@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Conoce a Saltarín, el caballo que te acompañará a aprender ajedrez a través de cinco aventuras y retos.">
+  <meta name="description" content="Conoce a Saltarín y descubre las cinco aventuras para aprender ajedrez con vídeos, audio y retos.">
   <title>Conoce a Saltarín | Las aventuras de Saltarín</title>
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <!-- Enlace accesible para saltar la navegación. -->
+  <!-- Acceso directo al contenido para la navegación con teclado. -->
   <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
 
-  <!-- Cabecera compartida con la portada. -->
+  <!-- Cabecera y menú compartidos con el resto de la web. -->
   <header class="cabecera">
     <div class="cabecera-contenido">
       <a class="logo" href="index.html" aria-label="Las aventuras de Saltarín, ir al inicio">
@@ -30,7 +30,7 @@
   </header>
 
   <main id="contenido">
-    <!-- Presentación en primera persona (37 palabras). -->
+    <!-- Escena de presentación: imagen circular y bocadillo dirigido a Saltarín. -->
     <section class="bloque" aria-labelledby="presentacion-titulo">
       <h1 id="presentacion-titulo">¡Hola! Soy Saltarín</h1>
       <div class="escena">
@@ -43,7 +43,30 @@
       </div>
     </section>
 
-    <!-- Recorrido de las cinco aventuras. -->
+    <!-- Vídeo de presentación con controles nativos, póster y atribución. -->
+    <section class="bloque" aria-labelledby="video-titulo">
+      <h2 id="video-titulo">Conoce mi historia en vídeo</h2>
+      <p>¿Te apetece conocerme mejor? Cuando esté listo el vídeo, podrás reproducirlo aquí.</p>
+      <video controls preload="none" poster="img/saltarin/saltarin-principal.png" width="960" height="540" aria-label="Vídeo de presentación de Saltarín">
+        <source src="media/saltarin-presentacion.mp4" type="video/mp4">
+        Tu navegador no permite reproducir este vídeo.
+      </video>
+      <p><small><strong>Herramienta de IA prevista:</strong> Adobe Firefly. Vídeo pendiente de generar e incorporar.</small></p>
+    </section>
+
+    <!-- Voz de Saltarín con controles nativos y atribución. -->
+    <section class="bloque" aria-labelledby="audio-titulo">
+      <h2 id="audio-titulo">Escucha la voz de Saltarín</h2>
+      <p>También podrás escuchar mi presentación.</p>
+      <audio controls preload="none" aria-label="Audio con la voz de Saltarín">
+        <source src="media/saltarin-voz.mp3" type="audio/mpeg">
+        Tu navegador no permite reproducir este audio.
+      </audio>
+      <p><small><strong>Herramienta de IA prevista:</strong> Adobe Firefly. Audio pendiente de generar e incorporar.</small></p>
+      <p><strong>Transcripción:</strong> ¡Hola! Soy Saltarín, un caballo de ajedrez que siempre está listo para una aventura. Te acompañaré por un reino lleno de sorpresas, piezas mágicas y desafíos. ¡Aprenderemos a jugar al ajedrez mientras nos divertimos!</p>
+    </section>
+
+    <!-- Objetivos de aprendizaje de las cinco aventuras. -->
     <section class="bloque" aria-labelledby="aventuras-titulo">
       <h2 id="aventuras-titulo">¿Qué aprenderás en las cinco aventuras?</h2>
       <ol>
@@ -55,15 +78,19 @@
       </ol>
     </section>
 
-    <!-- Instrucciones de los retos: autocorrección sin JavaScript. -->
-    <section class="bloque" aria-labelledby="retos-titulo">
-      <h2 id="retos-titulo">¿Cómo funcionan los retos?</h2>
-      <p>¡Cada aventura tiene tres retos! Primero, lee la pregunta y piensa tu respuesta. Después, abre el candado para ver la solución y comprobar si has acertado. Si consigues <strong>2 aciertos de 3</strong>, ¡puedes avanzar a la siguiente aventura! Si no, vuelve a intentarlo. ¡Lo importante es aprender!</p>
-      <p><a class="boton" href="mapa.html">Ir al mapa de aventuras</a></p>
+    <!-- Funcionamiento de las aventuras y autocorrección de los retos. -->
+    <section class="bloque" aria-labelledby="funcionamiento-titulo">
+      <h2 id="funcionamiento-titulo">Cómo funcionan las aventuras</h2>
+      <p>En cada aventura descubrirás una regla del ajedrez y podrás practicar con <strong>tres retos</strong>. Lee cada pregunta, piensa tu respuesta y abre el candado para comprobar la solución. Si aciertas <strong>2 de 3</strong>, puedes avanzar a la siguiente aventura. ¡Tú llevas la cuenta!</p>
+      <p>¿Quieres empezar? Elige por dónde ir:</p>
+      <div class="portada-acciones">
+        <a class="boton secundario" href="index.html">Volver al inicio</a>
+        <a class="boton" href="mapa.html">Ir al mapa de aventuras</a>
+      </div>
     </section>
   </main>
 
-  <!-- Pie de página compartido. -->
+  <!-- Pie de página compartido con las demás páginas. -->
   <footer class="pie">
     <div class="pie-contenido">
       <p>♞ Las aventuras de Saltarín · Aprender ajedrez también es una aventura.</p>
