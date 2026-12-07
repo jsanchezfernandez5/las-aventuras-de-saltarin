@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explora el mapa de las cinco aventuras de Saltarín y aprende las reglas básicas del ajedrez.">
+  <title>Mapa de aventuras | Las aventuras de Saltarín</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <!-- Acceso directo al contenido mediante teclado. -->
+  <a class="saltar-contenido" href="#contenido">Saltar al contenido</a>
+  <!-- Cabecera común de todas las páginas. -->
+  <header class="cabecera">
+    <div class="cabecera-contenido">
+      <a class="logo" href="index.html" aria-label="Las aventuras de Saltarín, ir al inicio">
+        <span class="logo-icono" aria-hidden="true">♞</span>
+        <span>Las aventuras de Saltarín</span>
+      </a>
+      <nav aria-label="Navegación principal">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="saltarin.html">Conoce a Saltarín</a></li>
+          <li><a href="mapa.html" aria-current="page">Mapa</a></li>
+          <li><a href="familias.html">Familias y docentes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- Introducción al recorrido. -->
+    <section class="bloque mapa-introduccion" aria-labelledby="mapa-titulo">
+      <p class="etiqueta">¡Tu recorrido empieza aquí!</p>
+      <h1 id="mapa-titulo">El mapa de las aventuras</h1>
+      <p>Explora cinco lugares mágicos. En cada uno aprenderás algo nuevo sobre el ajedrez y podrás resolver tres retos. ¡Sigue el camino hasta el castillo!</p>
+    </section>
+
+    <!-- Mapa ilustrado. El SVG es decorativo; los enlaces están en la lista ordenada. -->
+    <nav class="mapa-reino" aria-label="Las cinco aventuras, por orden">
+      <svg class="mapa-camino" viewBox="0 0 1200 590" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <!-- Colinas, árboles y flores: paisaje sin texto. -->
+        <g fill="#a5d88b" opacity=".8">
+          <ellipse cx="145" cy="520" rx="240" ry="78"/>
+          <ellipse cx="565" cy="540" rx="300" ry="85"/>
+          <ellipse cx="1030" cy="512" rx="290" ry="90"/>
+        </g>
+        <g fill="#5b985a" opacity=".85">
+          <circle cx="80" cy="365" r="20"/><circle cx="105" cy="370" r="19"/>
+          <circle cx="465" cy="460" r="23"/><circle cx="495" cy="453" r="20"/>
+          <circle cx="810" cy="425" r="25"/><circle cx="845" cy="431" r="20"/>
+          <circle cx="1140" cy="140" r="24"/>
+        </g>
+        <!-- Camino sinuoso hacia el castillo. -->
+        <path d="M95 292 C160 280 175 430 285 430 S420 230 520 230 S650 430 750 430 S890 230 975 230 S1100 350 1120 460"
+          fill="none" stroke="#b28b55" stroke-width="57" stroke-linecap="round"/>
+        <path d="M95 292 C160 280 175 430 285 430 S420 230 520 230 S650 430 750 430 S890 230 975 230 S1100 350 1120 460"
+          fill="none" stroke="#efd3a1" stroke-width="47" stroke-linecap="round"/>
+        <g fill="#ffd46a" opacity=".9">
+          <circle cx="165" cy="500" r="7"/><circle cx="395" cy="165" r="6"/>
+          <circle cx="665" cy="510" r="7"/><circle cx="1010" cy="95" r="8"/>
+        </g>
+      </svg>
+
+      <ol class="mapa-paradas">
+        <li class="mapa-parada">
+          <a class="mapa-enlace" href="aventura1.html">
+            <span class="mapa-numero" aria-hidden="true">1</span>
+            <img src="img/saltarin/saltarin-principal.png" alt="" width="90" height="90" loading="lazy">
+            <strong>El tablero mágico</strong>
+            <span>Las 64 casillas y la colocación de las piezas.</span>
+          </a>
+        </li>
+        <li class="mapa-parada">
+          <a class="mapa-enlace" href="aventura2.html">
+            <span class="mapa-numero" aria-hidden="true">2</span>
+            <img src="img/saltarin/saltarin-principal.png" alt="" width="90" height="90" loading="lazy">
+            <strong>Los guardianes del castillo</strong>
+            <span>Las piezas y sus movimientos.</span>
+          </a>
+        </li>
+        <li class="mapa-parada">
+          <a class="mapa-enlace" href="aventura3.html">
+            <span class="mapa-numero" aria-hidden="true">3</span>
+            <img src="img/saltarin/saltarin-principal.png" alt="" width="90" height="90" loading="lazy">
+            <strong>El gran salto</strong>
+            <span>El movimiento en L del caballo.</span>
+          </a>
+        </li>
+        <li class="mapa-parada">
+          <a class="mapa-enlace" href="aventura4.html">
+            <span class="mapa-numero" aria-hidden="true">4</span>
+            <img src="img/saltarin/saltarin-principal.png" alt="" width="90" height="90" loading="lazy">
+            <strong>El rey en peligro</strong>
+            <span>Jaque, jaque mate y defensa del rey.</span>
+          </a>
+        </li>
+        <li class="mapa-parada">
+          <a class="mapa-enlace" href="aventura5.html">
+            <span class="mapa-numero" aria-hidden="true">5</span>
+            <img src="img/saltarin/saltarin-principal.png" alt="" width="90" height="90" loading="lazy">
+            <strong>El tesoro del ajedrez</strong>
+            <span>Reglas especiales y repaso final.</span>
+          </a>
+        </li>
+      </ol>
+
+      <!-- Meta final y su enlace: no se necesita JavaScript. -->
+      <div class="mapa-meta">
+        <svg class="mapa-castillo" viewBox="0 0 190 150" role="img" aria-label="Castillo azul y dorado al final del camino">
+          <path d="M25 67 H165 V145 H25Z" fill="#dbe5ed" stroke="#0055A5" stroke-width="5"/>
+          <path d="M5 38 H49 V145 H5Z M141 38 H185 V145 H141Z" fill="#b9d1ec" stroke="#0055A5" stroke-width="5"/>
+          <path d="M0 39 L27 4 L54 39Z M136 39 L163 4 L190 39Z" fill="#0055A5"/>
+          <path d="M48 67 L95 22 L142 67Z" fill="#FFC43D" stroke="#0055A5" stroke-width="5"/>
+          <path d="M74 145 V108 A21 21 0 0 1 116 108 V145Z" fill="#A65A32"/>
+          <rect x="17" y="71" width="17" height="25" rx="7" fill="#0055A5"/>
+          <rect x="156" y="71" width="17" height="25" rx="7" fill="#0055A5"/>
+        </svg>
+        <h2>¡El castillo final!</h2>
+        <p>¿Has terminado las cinco aventuras?</p>
+        <a class="boton" href="final.html">Ir al final</a>
+      </div>
+    </nav>
+    <p class="mapa-indicacion">Elige una parada para entrar en una aventura. Puedes volver al mapa cuando quieras.</p>
+  </main>
+
+  <!-- Pie de página compartido. -->
+  <footer class="pie">
+    <div class="pie-contenido">
+      <p>♞ Las aventuras de Saltarín · Aprender ajedrez también es una aventura.</p>
+    </div>
+  </footer>
+</body>
+</html>
