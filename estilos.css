@@ -77,3 +77,38 @@ details[open]>summary::before{background-image:url("data:image/svg+xml,%3Csvg xm
 @media(max-width:819px){main{padding:24px 16px}.cabecera-contenido{flex-direction:column;align-items:center;padding:20px 16px}.logo{text-align:center;font-size:1.5rem}nav{width:100%}nav ul{flex-direction:column;align-items:stretch}nav a{width:100%}.retos,.escena,.portada{grid-template-columns:minmax(0,1fr)}.portada{padding:24px;gap:24px;text-align:center}.portada-acciones{flex-direction:column}.portada-imagen img{max-width:300px}.escena>img{width:140px;margin:auto}.bocadillo::before{top:-12px;left:50%;border-top:2px solid var(--color-principal);border-bottom:0;transform:translateX(-50%) rotate(45deg)}.boton{width:100%}.bloque,.reto{padding:18px}}
 /* 12. Desactivar animaciones cuando la persona lo solicite. */
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.saltarin,.boton:hover{transform:none}}
+
+
+/* 13. MAPA DE AVENTURAS: paisaje infantil, camino SVG y cinco paradas. */
+.mapa-introduccion{text-align:center}
+.mapa-introduccion p:last-child{max-width:65ch;margin-inline:auto}
+.mapa-reino{position:relative;isolation:isolate;min-height:720px;padding:38px 26px 260px;overflow:hidden;border:3px solid var(--color-principal);border-radius:var(--radio-tarjeta);background:linear-gradient(to bottom,#dcf1fd 0%,#edfbff 25%,#d4eebc 25%,#b5df9a 100%);box-shadow:var(--sombra-tarjeta)}
+.mapa-camino{position:absolute;inset:30px 0 0;width:100%;height:590px;z-index:-1;pointer-events:none}
+.mapa-paradas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:start;margin:0;padding:0;list-style:none}
+.mapa-parada{min-width:0}
+.mapa-parada:nth-child(even){margin-top:130px}
+.mapa-enlace{display:flex;flex-direction:column;align-items:center;gap:8px;min-height:295px;padding:16px 10px 18px;text-decoration:none;text-align:center;color:var(--color-texto);background:rgba(255,255,255,.96);border:2px solid var(--color-principal);border-radius:var(--radio-tarjeta);box-shadow:var(--sombra-tarjeta);transition:transform .2s ease,box-shadow .2s ease}
+.mapa-enlace:hover{transform:translateY(-4px);box-shadow:var(--sombra-elevada)}
+.mapa-enlace strong{font:600 1.16rem/1.2 var(--fuente-titulos);color:var(--color-principal)}
+.mapa-enlace span:last-child{font-size:.95rem;line-height:1.35}
+.mapa-enlace img{width:90px;height:90px;object-fit:contain;background:var(--color-fondo);border:2px solid var(--color-principal);border-radius:50%}
+.mapa-numero{display:grid;place-items:center;width:49px;height:49px;flex-shrink:0;border:3px solid var(--color-principal);border-radius:50%;background:var(--color-secundario);color:var(--color-texto);font:700 1.5rem/1 var(--fuente-titulos)}
+.mapa-meta{position:absolute;bottom:26px;right:26px;z-index:1;display:flex;flex-direction:column;align-items:center;width:245px;padding:12px 16px 20px;text-align:center;background:rgba(255,255,255,.96);border:2px solid var(--color-principal);border-radius:var(--radio-tarjeta);box-shadow:var(--sombra-tarjeta)}
+.mapa-castillo{width:105px;height:auto}
+.mapa-meta h2{font-size:1.35rem;margin:5px 0}
+.mapa-meta p{font-size:1rem;margin:0 0 12px}
+.mapa-meta .boton{font-size:1rem}
+.mapa-indicacion{text-align:center;margin:20px auto}
+/* 14. MAPA EN MÓVIL: dos columnas; el SVG de camino no se muestra. */
+@media(max-width:819px){
+  .mapa-reino{min-height:0;padding:18px}
+  .mapa-camino{display:none}
+  .mapa-paradas{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .mapa-parada:nth-child(even){margin-top:0}
+  .mapa-enlace{min-height:100%;padding:14px 8px}
+  .mapa-enlace img{width:76px;height:76px}
+  .mapa-meta{position:static;width:min(100%,360px);margin:22px auto 0}
+}
+@media(max-width:390px){.mapa-enlace strong{font-size:1rem}.mapa-enlace span:last-child{font-size:.875rem}.mapa-reino{padding:10px}.mapa-paradas{gap:9px}}
+/* 15. MAPA: respetar las preferencias de movimiento reducido. */
+@media(prefers-reduced-motion:reduce){.mapa-enlace{transition:none}.mapa-enlace:hover{transform:none}}
