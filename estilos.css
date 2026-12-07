@@ -125,3 +125,30 @@ details[open]>summary::before{background-image:url("data:image/svg+xml,%3Csvg xm
 .marcador-aciertos:has(label:has(input:checked) ~ label:has(input:checked)) .marcador-exito{display:block}
 .marcador-aciertos:has(label:has(input:checked) ~ label:has(input:checked)) .marcador-espera{display:none}
 @media(max-width:819px){.marcador-opciones{flex-direction:column}}
+
+/* Diploma final: marco doble y espacio para escribir a mano. */
+.final-presentacion h1{text-align:center}
+.diploma{max-width:950px;margin:32px auto;padding:clamp(20px,5vw,48px);border:9px double var(--color-principal);outline:2px solid var(--color-acento);outline-offset:4px;background:var(--color-blanco);text-align:center;box-shadow:var(--sombra-tarjeta)}
+.diploma-imagen{width:100px;height:100px;object-fit:contain;margin:0 auto 12px}
+.diploma h2{font-size:clamp(1.8rem,4vw,3rem);margin:12px 0;color:var(--color-principal)}
+.diploma p{margin:8px 0}
+.diploma-nombre{width:80%;height:2.5rem;margin:0 auto 20px;border-bottom:2px dashed var(--color-texto)}
+.diploma-motivo{max-width:65ch;margin-inline:auto!important}
+.diploma-firmas{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-top:32px;font-weight:700}
+.final-acciones{justify-content:center;margin-top:30px}
+.final-nota{text-align:center}
+@media(max-width:600px){.diploma-firmas{flex-direction:column;align-items:center;gap:4px}.diploma-nombre{width:100%}}
+/* Impresión: exclusivamente el diploma en A4 horizontal. */
+@media print{
+  @page{size:A4 landscape;margin:12mm}
+  html,body.pagina-final{margin:0!important;padding:0!important;min-height:0!important;background:#fff!important}
+  body.pagina-final{display:block!important;color:#30251F}
+  .pagina-final .cabecera,.pagina-final .pie,.pagina-final .saltar-contenido,.pagina-final .final-presentacion,.pagina-final .final-acciones,.pagina-final .final-nota{display:none!important}
+  .pagina-final main{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+  .pagina-final .diploma{box-sizing:border-box;width:100%;max-width:none;min-height:170mm;margin:0!important;padding:9mm 12mm;background:#fff!important;box-shadow:none!important;outline:none;border:7px double #0055A5;break-inside:avoid;page-break-inside:avoid;font-size:15pt;line-height:1.35;display:flex;flex-direction:column;justify-content:center}
+  .pagina-final .diploma-imagen{width:23mm;height:23mm;margin:0 auto 3mm}
+  .pagina-final .diploma h2{font-size:30pt;margin:3mm 0}
+  .pagina-final .diploma p{margin:2mm 0}
+  .pagina-final .diploma-nombre{height:13mm;margin:0 auto 4mm}
+  .pagina-final .diploma-firmas{flex-direction:row;justify-content:space-between;align-items:end;flex-wrap:nowrap;margin-top:8mm}
+}
